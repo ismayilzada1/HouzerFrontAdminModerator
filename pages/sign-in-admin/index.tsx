@@ -1,6 +1,7 @@
 import {Box, Button, Center, FormControl, FormLabel, Input, Stack, Heading, Text, Link} from '@chakra-ui/react';
 import { useState } from 'react';
 import { requestAdminOtp, verifyAdminOtp } from "/services/authService";
+import {useRouter} from "next/router";
 
 export default function AdminSignIn() {
     const [email, setEmail] = useState('');
@@ -8,6 +9,7 @@ export default function AdminSignIn() {
     const [step, setStep] = useState('email'); // 'email' -> enter email, 'otp' -> enter OTP
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const router = useRouter();
 
     const handleRequestOtp = async () => {
         setLoading(true);
@@ -28,16 +30,30 @@ export default function AdminSignIn() {
         setLoading(true);
         setError('');
 
-        const response = await verifyAdminOtp(email, otp);
-
-        if (response.success) {
-            console.log("Admin signed in:", response.admin);
-        } else {
-            setError(response.message);
+        if (!otp || isNaN(Number(otp))) {
+            setError("Please enter a valid numeric OTP.");
+            setLoading(false);
+            return;
         }
 
-        setLoading(false);
+        try {
+            const response = await verifyAdminOtp(email, Number(otp));
+
+            console.log(response);
+            if (response.success) {
+
+                console.log("Admin signed in:", response.admin);
+                router.push("/dashboard-admin");
+            } else {
+                setError(response.message);
+            }
+        } catch (err) {
+            setError("An unexpected error occurred.");
+        } finally {
+            setLoading(false);
+        }
     };
+
 
     return (
         <Center h="100vh" bgGradient="linear(to-r, black, gray.900)">

@@ -33,7 +33,7 @@ export const verifyModeratorOtp = async (email, otp) => {
         const response = await fetch(`${API_BASE_URL}/moderators/verifyOtp`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, otp }),
+            body: JSON.stringify( email, otp ),
         });
 
         const result = await response.json();

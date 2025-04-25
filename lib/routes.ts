@@ -19,14 +19,14 @@ export const getRoutesByRole = (role: string | null) => {
 export const getIntegrationsByRole = (role: string | null) => {
     if (role === "admin") {
         return [
-            { name: "Announcements", scheme: "telegram", icon: BsFillHouseDoorFill }, // Better icon for announcements
-            { name: "Moderators", scheme: "telegram", icon: FaUsersCog }, // Admins managing moderators
-            { name: "Users", scheme: "telegram", icon: FaUserAlt }, // Admins managing users
+            { name: "Announcements", href: "/announcements", scheme: "telegram", icon: BsFillHouseDoorFill },
+            { name: "Moderators", href: "/moderators", scheme: "telegram", icon: FaUsersCog },
+            { name: "Users", href: "/users", scheme: "telegram", icon: FaUserAlt },
         ];
     }
     if (role === "moderator") {
         return [
-            { name: "Announcements", scheme: "telegram", icon: BsFillHouseDoorFill }, // Better icon for announcements
+            { name: "Announcements", href: "/announcements", scheme: "telegram", icon: BsFillHouseDoorFill },
         ];
     }
     return [];

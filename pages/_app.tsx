@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import { AppProps } from "next/app";
 import { DefaultSeo } from "next-seo";
 import { LayoutTree } from "@moxy/next-layout";

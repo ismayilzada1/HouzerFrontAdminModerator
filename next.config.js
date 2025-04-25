@@ -4,6 +4,9 @@ const nextConfig = {
   experimental: {
     esmExternals: false,
   },
+  images: {
+    domains: ['houzertest1.blob.core.windows.net'],
+  },
 };
 
 module.exports = nextConfig;

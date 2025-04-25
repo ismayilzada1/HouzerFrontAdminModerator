@@ -19,14 +19,14 @@ const SiteLayout = ({ children }: any) => {
 
     const hiddenRoutes = ["/sign-in-admin","/sign-in-moderator"];
 
-    // useEffect(() => {
-    //     if (!tokenAdmin && !hiddenRoutes.includes(router.pathname)) {
-    //         router.push("/sign-in-admin");
-    //     }
-    // }, [tokenAdmin, router]);
+    useEffect(() => {
+        if (!tokenAdmin && !hiddenRoutes.includes(router.pathname)) {
+            router.push("/sign-in-admin");
+        }
+    }, [tokenAdmin, router]);
 
-    // if (hiddenRoutes.includes(router.pathname)) return <>{children}</>;
-    // if (!tokenAdmin) return null;
+    if (hiddenRoutes.includes(router.pathname)) return <>{children}</>;
+    if (!tokenAdmin) return null;
 
     return (
         <NavContext.Provider value={sidebarState}>

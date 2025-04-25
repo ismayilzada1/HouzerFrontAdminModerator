@@ -7,6 +7,8 @@ import {
     Text,
     Link,
     useToast,
+    FormControl,
+    FormLabel,
 } from "@chakra-ui/react";
 import { useState } from "react";
 import { useRouter } from "next/router";
@@ -21,11 +23,21 @@ const SignInModerator = () => {
     const toast = useToast();
     const router = useRouter();
 
-    const { setUser, setToken, setRole } = useAuthStore();
 
     const handleRequestOtp = async () => {
+        if (!email || !/\S+@\S+\.\S+/.test(email)) {
+            toast({
+                title: "Invalid email",
+                description: "Please enter a valid email address.",
+                status: "warning",
+                duration: 3000,
+                isClosable: true,
+            });
+            return;
+        }
+
+        setLoading(true);
         try {
-            setLoading(true);
             await requestModeratorOtp(email);
             setStep("otp");
             toast({
@@ -49,13 +61,21 @@ const SignInModerator = () => {
     };
 
     const handleVerifyOtp = async () => {
+        if (!otp || isNaN(Number(otp))) {
+            toast({
+                title: "Invalid OTP",
+                description: "Please enter a valid numeric OTP.",
+                status: "warning",
+                duration: 3000,
+                isClosable: true,
+            });
+            return;
+        }
+
+        setLoading(true);
         try {
-            setLoading(true);
-            const { token, user, role } = await verifyModeratorOtp({ email, otp });
-            setUser(user);
-            setToken(token);
-            setRole(role);
-            router.push("/dashboard");
+            const res = await verifyModeratorOtp({ email, otp: Number(otp) });
+            router.push("/");
         } catch (err) {
             toast({
                 title: "Invalid OTP",
@@ -69,39 +89,62 @@ const SignInModerator = () => {
         }
     };
 
+
     return (
-        <Box minH="100vh" display="flex" alignItems="center" justifyContent="center" bg="gray.50" px={4}>
-            <Box maxW="md" w="full" p={6} bg="white" rounded="xl" shadow="md">
-                <Heading mb={6} textAlign="center" size="lg" color="teal.600">
+        <Box minH="100vh" bg="gray.900" display="flex" alignItems="center" justifyContent="center" px={4}>
+            <Box maxW="md" w="full" p={8} bg="gray.800" rounded="2xl" shadow="xl">
+                <Heading mb={6} textAlign="center" size="lg" color="teal.300">
                     Moderator Sign In
                 </Heading>
-                <Stack spacing={4}>
-                    <Input
-                        placeholder="Email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        isDisabled={step === "otp"}
-                    />
-                    {step === "otp" && (
+                <Stack spacing={5}>
+                    <FormControl isRequired>
+                        <FormLabel color="gray.300">Email</FormLabel>
                         <Input
-                            placeholder="Enter OTP"
-                            type="text"
-                            value={otp}
-                            onChange={(e) => setOtp(e.target.value)}
+                            placeholder="Enter your email"
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            isDisabled={step === "otp" || loading}
+                            bg="gray.700"
+                            color="white"
+                            borderColor="gray.600"
+                            _focus={{ borderColor: "teal.400", bg: "gray.700" }}
+                            _placeholder={{ color: "gray.400" }}
                         />
+                    </FormControl>
+
+                    {step === "otp" && (
+                        <FormControl isRequired>
+                            <FormLabel color="gray.300">OTP</FormLabel>
+                            <Input
+                                placeholder="Enter the OTP"
+                                type="number"
+                                value={otp}
+                                onChange={(e) => setOtp(e.target.value)}
+                                isDisabled={loading}
+                                bg="gray.700"
+                                color="white"
+                                borderColor="gray.600"
+                                _focus={{ borderColor: "teal.400", bg: "gray.700" }}
+                                _placeholder={{ color: "gray.400" }}
+                            />
+                        </FormControl>
                     )}
+
                     <Button
                         colorScheme="teal"
                         isLoading={loading}
+                        isDisabled={loading}
                         onClick={step === "email" ? handleRequestOtp : handleVerifyOtp}
+                        size="lg"
                     >
                         {step === "email" ? "Send OTP" : "Verify OTP"}
                     </Button>
                 </Stack>
-                <Text mt={4} fontSize="sm" textAlign="center">
+
+                <Text mt={6} fontSize="sm" textAlign="center" color="gray.400">
                     Are you an admin?{" "}
-                    <Link color="blue.500" href="/sign-in-admin">
+                    <Link color="teal.300" href="/sign-in-admin" fontWeight="medium">
                         Sign in as Admin
                     </Link>
                 </Text>
