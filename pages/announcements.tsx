@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { Box, SimpleGrid, useDisclosure } from '@chakra-ui/react';
+import {Box, SimpleGrid, useDisclosure, Icon, Text, useColorModeValue} from '@chakra-ui/react';
 import PropertyCard from '/components/propertyCard';
 import ReviewModal from '/components/ReviewModal';
 import { getPendingAnnouncements } from '/services/listingService';
+import { AiOutlineInfoCircle } from 'react-icons/ai';
 
 const Announcements = ({
                            pendingAnnouncements,
@@ -35,13 +36,45 @@ const Announcements = ({
         onClose(); // Close the modal
     };
 
+    const bg = useColorModeValue('gray.50', 'gray.700');
+    const borderColor = useColorModeValue('gray.200', 'gray.600');
+    const iconColor = useColorModeValue('#4299E1', '#63B3ED');
+    const textColor = useColorModeValue('gray.600', 'gray.300');
+    const subTextColor = useColorModeValue('gray.500', 'gray.400');
+
     return (
         <Box maxW="1280px" mx="auto" p={6}>
-            <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
-                {announcements.map((a) => (
-                    <PropertyCard key={a.id} property={a} onReview={handleReview} />
-                ))}
-            </SimpleGrid>
+
+
+            {announcements.length === 0 ? (
+
+                <Box
+                    textAlign="center"
+                    fontSize="lg"
+                    color={textColor}
+                    mt={12}
+                    p={6}
+                    border="1px"
+                    borderColor={borderColor}
+                    borderRadius="md"
+                    bg={bg}
+                >
+                    <Box display="flex" justifyContent="center" mb={2}>
+                        <AiOutlineInfoCircle size={32} color={iconColor} />
+                    </Box>
+                    <Text fontWeight="semibold">No current pending announcements</Text>
+                    <Text fontSize="sm" color={subTextColor}>
+                        Check back later to review new property listings.
+                    </Text>
+                </Box>
+
+            ) : (
+                <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
+                    {announcements.map((a) => (
+                        <PropertyCard key={a.id} property={a} onReview={handleReview} />
+                    ))}
+                </SimpleGrid>
+            )}
 
             {selected && (
                 <ReviewModal

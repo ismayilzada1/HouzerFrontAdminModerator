@@ -16,7 +16,7 @@ const Profile = () => {
             <Avatar name={displayName} src={avatarSrc} size="sm">
                 <AvatarBadge boxSize="1.25em" bg="green.500" />
             </Avatar>
-            <Icon as={IoIosArrowDown} />
+            {/*<Icon as={IoIosArrowDown} />*/}
         </HStack>
     );
 };

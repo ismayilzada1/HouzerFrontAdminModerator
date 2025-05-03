@@ -35,7 +35,7 @@ const ActionsList = (props: StackProps) => {
   return (
     <Stack direction="row" alignItems="center" spacing={[2, , 6]} {...props}>
       <ThemeToggle />
-      <Notifications />
+      {/*<Notifications />*/}
       <Profile />
     </Stack>
   );

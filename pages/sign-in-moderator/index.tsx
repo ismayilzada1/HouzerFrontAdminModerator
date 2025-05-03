@@ -75,7 +75,7 @@ const SignInModerator = () => {
         setLoading(true);
         try {
             const res = await verifyModeratorOtp({ email, otp: Number(otp) });
-            router.push("/");
+            router.push("/dashboard-moderator");
         } catch (err) {
             toast({
                 title: "Invalid OTP",
