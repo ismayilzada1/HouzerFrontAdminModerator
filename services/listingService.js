@@ -129,3 +129,39 @@ export const acceptAnnouncement = async (announcementId, description) => {
         return { success: false, message: "Something went wrong. Please try again." };
     }
 };
+
+export const rejectAnnouncement = async (announcementId, description) => {
+    try {
+        const token = useAuthStore.getState().tokenAdmin;
+
+        if (!token) {
+            return { success: false, message: "Authentication token is missing." };
+        }
+
+        const bodyData = {
+            status: "rejected",
+            description
+        };
+
+        const response = await fetch(`${API_BASE_URL}/logs/${announcementId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(bodyData)
+        });
+
+        const result = await response.json();
+        console.log("Reject Announcement Response:", result);
+
+        if (!response.ok) {
+            return { success: false, message: result.message || "Failed to Reject announcement" };
+        }
+
+        return { success: true, announcement: result };
+    } catch (error) {
+        console.error("Error accepting announcement:", error);
+        return { success: false, message: "Something went wrong. Please try again." };
+    }
+};

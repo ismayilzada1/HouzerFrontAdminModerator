@@ -1,17 +1,21 @@
-import React, { useState } from 'react';
-import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import React, {useState} from 'react';
+import {GetServerSideProps, InferGetServerSidePropsType} from 'next';
 import {Box, SimpleGrid, useDisclosure, Icon, Text, useColorModeValue} from '@chakra-ui/react';
 import PropertyCard from '/components/propertyCard';
 import ReviewModal from '/components/ReviewModal';
-import { getPendingAnnouncements } from '/services/listingService';
-import { AiOutlineInfoCircle } from 'react-icons/ai';
+import {getPendingAnnouncements} from '/services/listingService';
+import {AiOutlineInfoCircle} from 'react-icons/ai';
+import {useRouter} from 'next/router';
+import PageHeader from "../components/page-header";
 
 const Announcements = ({
                            pendingAnnouncements,
                        }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
     const [announcements, setAnnouncements] = useState(pendingAnnouncements);
     const [selected, setSelected] = useState(null);
-    const { isOpen, onOpen, onClose } = useDisclosure();
+    const {isOpen, onOpen, onClose} = useDisclosure();
+    const router = useRouter(); // Add this inside the component
+
 
     const handleReview = (announcement: any) => {
         setSelected(announcement);
@@ -21,19 +25,23 @@ const Announcements = ({
     const handleSubmit = async (action: 'accept' | 'reject', reason?: string) => {
         await fetch(`/api/announcements/${selected.id}/${action}`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(reason ? { reason } : {}),
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(reason ? {reason} : {}),
         });
 
-        setAnnouncements((prev) => prev.filter((a) => a.id !== selected.id));
-        setSelected(null); // Clear the selected property
-        onClose(); // Close the modal
+        console.log('Updated announcements:', announcements.filter((a) => a.id !== selected.id));
+        setAnnouncements((prev) => prev.filter((a) => a.announcementId !== selected.announcementId));
+
+        setSelected(null);
+        onClose();
+        console.log(announcements);
+
     };
 
-    // Handle modal close, resetting the state
+
     const handleClose = () => {
-        setSelected(null); // Clear the selected property
-        onClose(); // Close the modal
+        setSelected(null);
+        onClose();
     };
 
     const bg = useColorModeValue('gray.50', 'gray.700');
@@ -60,7 +68,7 @@ const Announcements = ({
                     bg={bg}
                 >
                     <Box display="flex" justifyContent="center" mb={2}>
-                        <AiOutlineInfoCircle size={32} color={iconColor} />
+                        <AiOutlineInfoCircle size={32} color={iconColor}/>
                     </Box>
                     <Text fontWeight="semibold">No current pending announcements</Text>
                     <Text fontSize="sm" color={subTextColor}>
@@ -69,11 +77,24 @@ const Announcements = ({
                 </Box>
 
             ) : (
-                <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
-                    {announcements.map((a) => (
-                        <PropertyCard key={a.id} property={a} onReview={handleReview} />
-                    ))}
-                </SimpleGrid>
+                <>
+                    <Box mb={6}>
+                        <PageHeader>
+                            <PageHeader.Title>Pending Announcements</PageHeader.Title>
+                            <PageHeader.Description>Please refresh the page by pressing F5 to get the newest
+                                announcements</PageHeader.Description>
+                        </PageHeader>
+                    </Box>
+
+
+                    <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
+                        {announcements.map((a) => (
+                            <PropertyCard key={a.id} property={a} onReview={handleReview}/>
+                        ))}
+                    </SimpleGrid>
+
+                </>
+
             )}
 
             {selected && (
@@ -91,7 +112,7 @@ const Announcements = ({
 export default Announcements;
 
 export const getServerSideProps: GetServerSideProps = async () => {
-    const { success, pendingAnnouncements } = await getPendingAnnouncements();
+    const {success, pendingAnnouncements} = await getPendingAnnouncements();
 
     if (!success) {
         return {

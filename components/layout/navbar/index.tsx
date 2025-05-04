@@ -5,14 +5,14 @@ import Info from "./info";
 import NavButton from "./nav-button";
 import Search from "./search";
 import { useRouter } from "next/router";
-import useAuthStore from "/lib/store"; // import auth store to get role
-import { getRoutesByRole } from "/lib/routes"; // import the role-based routes generator
+import useAuthStore from "/lib/store";
+import { getRoutesByRole } from "/lib/routes";
 
 const Navbar = () => {
   const router = useRouter();
-  const { role } = useAuthStore(); // get the current role from zustand
+  const { role } = useAuthStore();
 
-  const routes = getRoutesByRole(role); // generate routes for the current role
+  const routes = getRoutesByRole(role);
 
   const getRoute = () => {
     return routes?.find(({ href }) => router.pathname === href)?.name || "Unknown Page";

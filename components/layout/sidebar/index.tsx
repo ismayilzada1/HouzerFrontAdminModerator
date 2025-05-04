@@ -23,7 +23,7 @@ const Sidebar = () => {
 
   const handleLogout = () => {
     logout();
-    router.push("/login"); // Redirect to login page after logout
+    router.push("/login");
   };
 
   const handleSettings = () => {
@@ -63,7 +63,7 @@ const Sidebar = () => {
             <IntegrationAction
                 key={`int-item-${iid}`}
                 {...props}
-                onClick={() => handleIntegrationClick(`${props.name.toLowerCase()}`)} // Pass the navigation URL
+                onClick={() => handleIntegrationClick(`${props.href}`)}
             />
         ))}
 

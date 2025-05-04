@@ -26,7 +26,7 @@ const MapDisplayer = dynamic(
     () => import("../../components/MapDisplayer"),
     { ssr: false }
 );
-import {acceptAnnouncement} from "/services/listingService"
+import {acceptAnnouncement,rejectAnnouncement} from "/services/listingService"
 
 interface ReviewModalProps {
     isOpen: boolean;
@@ -84,13 +84,26 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
         }
     };
 
-    const handleReject = () => {
+    const handleReject = async () => {
         if (mode === "idle") {
             setMode("rejecting");
         } else if (reason.trim()) {
-            onSubmit("reject", reason);
+            if (announcement?.announcementId) {
+                const response = await rejectAnnouncement(
+                    announcement.announcementId,
+                    reason
+                );
+
+                if (response.success) {
+                    onSubmit("reject", reason);
+                    onClose();
+                } else {
+                    console.error(response.message);
+                }
+            }
         }
     };
+
 
     const handleClose = () => {
         onClose();
