@@ -8,9 +8,17 @@ type AgencyCardProps = {
     description: string;
     profileImage: string;
     announcementCount: number;
+    onReview: () => void;  // Added onReview as a prop
 };
 
-const AgencyCard: React.FC<AgencyCardProps> = ({ id, name, description, profileImage, announcementCount }) => {
+const AgencyCard: React.FC<AgencyCardProps> = ({
+                                                   id,
+                                                   name,
+                                                   description,
+                                                   profileImage,
+                                                   announcementCount,
+                                                   onReview,  // Destructure the onReview function here
+                                               }) => {
     const router = useRouter();
 
     const handleViewDetails = () => {
@@ -32,8 +40,8 @@ const AgencyCard: React.FC<AgencyCardProps> = ({ id, name, description, profileI
                 </Text>
             </CardBody>
             <CardFooter>
-                <Button colorScheme="blue" width="full" onClick={handleViewDetails}>
-                    View Details
+                <Button size="sm" onClick={onReview} colorScheme="blue">
+                    Review
                 </Button>
             </CardFooter>
         </Card>

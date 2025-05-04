@@ -1,13 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Box, SimpleGrid, useColorModeValue, Text, Spinner } from '@chakra-ui/react';
+import {
+    Box,
+    SimpleGrid,
+    useColorModeValue,
+    Text,
+    Spinner,
+    useDisclosure,
+} from '@chakra-ui/react';
 import { AiOutlineInfoCircle } from 'react-icons/ai';
 import PageHeader from '../components/page-header';
 import AgencyCard from '../components/AgencyCard';
+import ReviewAgencyModal from '../components/ReviewAgencyModal';
 import { getAllAgencies } from '../services/agencyService';
 
 const Agencies = () => {
     const [agencyList, setAgencyList] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedAgency, setSelectedAgency] = useState(null);
+
+    const { isOpen, onOpen, onClose } = useDisclosure();
 
     const bg = useColorModeValue('gray.50', 'gray.700');
     const borderColor = useColorModeValue('gray.200', 'gray.600');
@@ -26,10 +37,27 @@ const Agencies = () => {
         fetchAgencies();
     }, []);
 
+    const handleReviewClick = (agency) => {
+        setSelectedAgency(agency);
+        onOpen();
+    };
+
+    const handleReviewSubmit = async (action, reason) => {
+        await fetch(`/api/agencies/${selectedAgency.id}/${action}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reason ? { reason } : {}),
+        });
+
+        setAgencyList((prev) =>
+            prev.filter((a) => a.id !== selectedAgency.id)
+        );
+        setSelectedAgency(null);
+        onClose();
+    };
+
     return (
         <Box maxW="1280px" mx="auto" p={6}>
-
-
             {loading ? (
                 <Box textAlign="center" mt={12}>
                     <Spinner size="xl" color="blue.400" />
@@ -56,28 +84,40 @@ const Agencies = () => {
                 </Box>
             ) : (
                 <>
+                    <Box mb={6}>
+                        <PageHeader>
+                            <PageHeader.Title>Pending Agencies</PageHeader.Title>
+                            <PageHeader.Description>
+                                Please be careful when reviewing agencies.
+                            </PageHeader.Description>
+                        </PageHeader>
+                    </Box>
 
-                <Box mb={6}>
-                    <PageHeader>
-                        <PageHeader.Title>Pending Agencies</PageHeader.Title>
-                        <PageHeader.Description>
-                            Please be careful when reviewing agencies.
-                        </PageHeader.Description>
-                    </PageHeader>
-                </Box>
+                    <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
+                        {agencyList.map((agency) => (
+                            <AgencyCard
+                                key={agency.id}
+                                id={agency.id}
+                                name={agency.name}
+                                description={agency.description}
+                                profileImage={agency.profileImage}
+                                announcementCount={agency.announcementCount}
+                                onReview={() => handleReviewClick(agency)}  // Pass onReview to each AgencyCard
+                            />
+                        ))}
+                    </SimpleGrid>
 
-                <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
-                    {agencyList?.map((agency) => (
-                        <AgencyCard
-                            key={agency.id}
-                            id={agency.id}
-                            name={agency.name}
-                            description={agency.description}
-                            profileImage={agency.profileImage}
-                            announcementCount={agency.announcementCount}
+                    {selectedAgency && (
+                        <ReviewAgencyModal
+                            isOpen={isOpen}
+                            onClose={() => {
+                                setSelectedAgency(null);
+                                onClose();
+                            }}
+                            agency={selectedAgency}
+                            onSubmit={handleReviewSubmit}
                         />
-                    ))}
-                </SimpleGrid>
+                    )}
                 </>
             )}
         </Box>
