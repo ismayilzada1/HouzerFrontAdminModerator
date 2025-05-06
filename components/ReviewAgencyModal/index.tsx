@@ -82,8 +82,8 @@ const ReviewModalAgency: React.FC<ReviewModalAgencyProps> = ({
         if (mode === "idle") {
             setMode("rejecting");
         } else if (reason.trim()) {
-            if (agency?.id) {
-                const response = await rejectAgency(agency.id, reason);
+            if (agency?.companyId) {
+                const response = await rejectAgency(agency.companyId, reason);
 
                 if (response.success) {
                     onSubmit("reject", reason);

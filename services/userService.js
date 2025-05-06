@@ -11,7 +11,7 @@ export const getAllUsers = async ( ) => {
         }
 
 
-        const response = await fetch(`${API_BASE_URL}/users`, {
+        const response = await fetch(`${API_BASE_URL}/allUsers`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -20,7 +20,7 @@ export const getAllUsers = async ( ) => {
         });
 
         const result = await response.json();
-        console.log("Get Pending Agencies Response:", result);
+        console.log("Get All Users Response:", result);
 
         if (!response.ok) {
             return { success: false, message: result.message || "Failed to create listing" };
@@ -28,7 +28,38 @@ export const getAllUsers = async ( ) => {
 
         return { success: true, users: result };
     } catch (error) {
-        console.error("Error Get Pending Agencies:", error);
+        console.error("Error Get All Users:", error);
+        return { success: false, message: "Something went wrong. Please try again." };
+    }
+};
+
+
+export const deleteUser = async (userId) => {
+    try {
+        const token = useAuthStore.getState().tokenAdmin;
+
+        if (!token) {
+            return { success: false, message: "Authentication token is missing." };
+        }
+
+        const response = await fetch(`${API_BASE_URL}/user/${userId}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        const result = await response.json();
+        console.log("Delete User Response:", result);
+
+        if (!response.ok) {
+            return { success: false, message: result.message || "Failed to delete user." };
+        }
+
+        return { success: true, message: "User deleted successfully." };
+    } catch (error) {
+        console.error("Error Deleting User:", error);
         return { success: false, message: "Something went wrong. Please try again." };
     }
 };

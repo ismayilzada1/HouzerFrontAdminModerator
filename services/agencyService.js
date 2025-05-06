@@ -73,7 +73,7 @@ export const acceptAgency = async (agencyId, description) => {
     }
 };
 
-export const rejectAgency = async (agencyId, description) => {
+export const rejectAgency = async (agencyId, statusDescription) => {
     try {
         if (!agencyId ) {
             return { success: false, message: "Agency ID is missing." };
@@ -87,11 +87,11 @@ export const rejectAgency = async (agencyId, description) => {
 
         const bodyData = {
             status: "rejected",
-            description
+            statusDescription
         };
 
         const response = await fetch(`${API_BASE_URL}/changeCompanyStatus/${agencyId}`, {
-            method: "PUT",
+            method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
