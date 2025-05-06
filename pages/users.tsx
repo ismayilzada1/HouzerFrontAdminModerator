@@ -1,25 +1,40 @@
 import React, { useState, useEffect } from "react";
-import { Button, Table, Thead, Tbody, Tr, Th, Td, Box, useToast,Image } from "@chakra-ui/react";
+import {
+    Button,
+    Table,
+    Thead,
+    Tbody,
+    Tr,
+    Th,
+    Td,
+    Box,
+    useToast,
+    Image,
+} from "@chakra-ui/react";
 import { deleteUser, getAllUsers } from "/services/userService";
+import useSearchStore from "/lib/searchStore";
+import PageHeader from "../components/page-header"; // import your zustand search store
 
 interface User {
     userId: string;
     name: string;
     email: string;
     status: string;
+    profileImage?: string;
+    phoneNumber?: string;
 }
 
 const Users: React.FC = () => {
     const [users, setUsers] = useState<User[]>([]);
     const toast = useToast();
+    const searchTerm = useSearchStore((state) => state.searchTerm);
 
     useEffect(() => {
         const fetchUsers = async () => {
-            const {success,users} = await getAllUsers();
-            if (success){
+            const { success, users } = await getAllUsers();
+            if (success) {
                 setUsers(users);
-            }
-            else{
+            } else {
                 console.log("Error Getting all users");
             }
         };
@@ -48,7 +63,8 @@ const Users: React.FC = () => {
         } catch (error) {
             toast({
                 title: "Error",
-                description: error.message || "An error occurred while deleting the user.",
+                description:
+                    error.message || "An error occurred while deleting the user.",
                 status: "error",
                 duration: 3000,
                 isClosable: true,
@@ -56,8 +72,31 @@ const Users: React.FC = () => {
         }
     };
 
+    const filteredUsers = searchTerm
+        ? users.filter((user) => {
+            const term = searchTerm.toLowerCase();
+            return (
+                user.name?.toLowerCase().includes(term) ||
+                user.email?.toLowerCase().includes(term) ||
+                user.phoneNumber?.toLowerCase().includes(term)
+            );
+        })
+        : users;
+
     return (
         <Box p={6}>
+            <Box mb={10}>
+
+                <PageHeader>
+                    <PageHeader.Title>User Accounts</PageHeader.Title>
+                    <PageHeader.Description>
+                        Use the search bar above to find a user account by name, email, or phone number.
+                    </PageHeader.Description>
+                </PageHeader>
+
+
+            </Box>
+
             <Table variant="simple">
                 <Thead>
                     <Tr>
@@ -69,7 +108,7 @@ const Users: React.FC = () => {
                     </Tr>
                 </Thead>
                 <Tbody>
-                    {users.map((user) => (
+                    {filteredUsers.map((user) => (
                         <Tr key={user.userId}>
                             <Td>
                                 <Image
@@ -84,12 +123,14 @@ const Users: React.FC = () => {
                             <Td>{user.email}</Td>
                             <Td>{user?.phoneNumber}</Td>
                             <Td>
-                                {user.status !== "deleted" && (
-                                    <Button colorScheme="red" onClick={() => handleDeleteUser(user.userId)}>
+                                {user.status !== "deleted" ? (
+                                    <Button
+                                        colorScheme="red"
+                                        onClick={() => handleDeleteUser(user.userId)}
+                                    >
                                         Delete
                                     </Button>
-                                )}
-                                {user.status === "deleted" && (
+                                ) : (
                                     <Button isDisabled colorScheme="gray">
                                         Deleted
                                     </Button>

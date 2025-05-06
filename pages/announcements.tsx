@@ -7,6 +7,7 @@ import {getPendingAnnouncements} from '/services/listingService';
 import {AiOutlineInfoCircle} from 'react-icons/ai';
 import {useRouter} from 'next/router';
 import PageHeader from "../components/page-header";
+import useSearchStore from "../lib/searchStore";
 
 const Announcements = ({
                            pendingAnnouncements,
@@ -14,8 +15,8 @@ const Announcements = ({
     const [announcements, setAnnouncements] = useState(pendingAnnouncements);
     const [selected, setSelected] = useState(null);
     const {isOpen, onOpen, onClose} = useDisclosure();
-    const router = useRouter(); // Add this inside the component
 
+    const searchTerm = useSearchStore((state) => state.searchTerm);
 
     const handleReview = (announcement: any) => {
         setSelected(announcement);
@@ -49,6 +50,17 @@ const Announcements = ({
     const iconColor = useColorModeValue('#4299E1', '#63B3ED');
     const textColor = useColorModeValue('gray.600', 'gray.300');
     const subTextColor = useColorModeValue('gray.500', 'gray.400');
+
+    const filteredAgencies = searchTerm     //Under Construction
+        ? announcements.filter((announcement) => {
+            const term = searchTerm.toLowerCase();
+            return (
+                announcement.name?.toLowerCase().includes(term) ||
+                announcement.email?.toLowerCase().includes(term) ||
+                announcement.phoneNumber?.toLowerCase().includes(term)
+            );
+        })
+        : announcements;
 
     return (
         <Box maxW="1280px" mx="auto" p={6}>

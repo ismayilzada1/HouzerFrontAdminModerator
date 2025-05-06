@@ -12,6 +12,7 @@ import PageHeader from '../components/page-header';
 import AgencyCard from '../components/AgencyCard';
 import ReviewAgencyModal from '../components/ReviewAgencyModal';
 import { getAllAgencies } from '../services/agencyService';
+import useSearchStore from "../lib/searchStore";
 
 const Agencies = () => {
     const [agencyList, setAgencyList] = useState([]);
@@ -25,6 +26,8 @@ const Agencies = () => {
     const iconColor = useColorModeValue('#4299E1', '#63B3ED');
     const textColor = useColorModeValue('gray.600', 'gray.300');
     const subTextColor = useColorModeValue('gray.500', 'gray.400');
+
+    const searchTerm = useSearchStore((state) => state.searchTerm);
 
     useEffect(() => {
         const fetchAgencies = async () => {
@@ -56,13 +59,24 @@ const Agencies = () => {
         onClose();
     };
 
+    const filteredAgencies = searchTerm
+        ? agencyList.filter((agency) => {
+            const term = searchTerm.toLowerCase();
+            return (
+                agency.name?.toLowerCase().includes(term) ||
+                agency.email?.toLowerCase().includes(term) ||
+                agency.phoneNumber?.toLowerCase().includes(term)
+            );
+        })
+        : agencyList;
+
     return (
         <Box maxW="1280px" mx="auto" p={6}>
             {loading ? (
                 <Box textAlign="center" mt={12}>
                     <Spinner size="xl" color="blue.400" />
                 </Box>
-            ) : !agencyList || agencyList.length === 0 ? (
+            ) : !filteredAgencies || filteredAgencies.length === 0 ? (
                 <Box
                     textAlign="center"
                     fontSize="lg"
@@ -84,17 +98,18 @@ const Agencies = () => {
                 </Box>
             ) : (
                 <>
-                    <Box mb={6}>
+
+                    <Box mb={10}>
                         <PageHeader>
                             <PageHeader.Title>Pending Agencies</PageHeader.Title>
                             <PageHeader.Description>
-                                Please be careful when reviewing agencies.
+                                Use the search bar above to find a agency account by name, email, or phone number.
                             </PageHeader.Description>
                         </PageHeader>
                     </Box>
 
                     <SimpleGrid columns={[1, 1, 2, 3]} spacing={6}>
-                        {agencyList.map((agency) => (
+                        {filteredAgencies.map((agency) => (
                             <AgencyCard
                                 key={agency.id}
                                 id={agency.id}

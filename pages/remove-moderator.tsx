@@ -13,9 +13,10 @@ import {
 } from "@chakra-ui/react";
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { getAllModerators, deleteModerator } from "../services/adminService";
 import { FaTrashAlt } from "react-icons/fa";
+import useSearchStore from "../lib/searchStore";
 
 interface Moderator {
     id: string;
@@ -28,6 +29,7 @@ interface Moderator {
 export default function RemoveModerator() {
     const [moderators, setModerators] = useState<Moderator[]>([]);
     const toast = useToast();
+    const searchTerm = useSearchStore((state) => state.searchTerm);
 
     useEffect(() => {
         const fetchModerators = async () => {
@@ -60,8 +62,6 @@ export default function RemoveModerator() {
 
     const handleRemove = async (moderatorId: string) => {
 
-
-
         try {
             const result = await deleteModerator(moderatorId);
 
@@ -73,7 +73,7 @@ export default function RemoveModerator() {
                     isClosable: true,
                 });
 
-                setModerators((prev) => prev.filter((mod) => mod.moderatorId !== moderatorId));
+                setModerators((prev) => prev.filter((mod) => mod?.moderatorId !== moderatorId));
             } else {
                 toast({
                     title: "Error removing moderator.",
@@ -93,17 +93,34 @@ export default function RemoveModerator() {
         }
     };
 
+    const filteredModerators = searchTerm
+        ? moderators.filter((mod) => {
+            const term = searchTerm.toLowerCase();
+            return (
+                mod.name?.toLowerCase().includes(term) ||
+                mod.email?.toLowerCase().includes(term) ||
+                mod.phoneNumber?.toLowerCase().includes(term)
+            );
+        })
+        : moderators;
+
     return (
         <>
             <NextSeo title="Remove Moderator" description="Remove Moderator" />
-            <PageHeader mb={6}>
-                <PageHeader.Title>Remove Moderator</PageHeader.Title>
-            </PageHeader>
+
+            <Box mb={10}>
+                <PageHeader>
+                    <PageHeader.Title>Moderator Accounts</PageHeader.Title>
+                    <PageHeader.Description>
+                        Use the search bar above to find a moderator account by name, email, or phone number.
+                    </PageHeader.Description>
+                </PageHeader>
+            </Box>
 
             <Box maxW="800px" mx="auto">
                 <VStack spacing={6} align="stretch">
-                    {moderators.length > 0 ? (
-                        moderators.map((mod) => (
+                    {filteredModerators.length > 0 ? (
+                        filteredModerators.map((mod) => (
                             <Card
                                 key={mod.id}
                                 borderRadius="md"
@@ -150,7 +167,7 @@ export default function RemoveModerator() {
                                                 aria-label="Remove Moderator"
                                                 colorScheme="red"
                                                 size="lg"
-                                                onClick={() => handleRemove(mod.moderatorId)}
+                                                onClick={() => handleRemove(mod?.moderatorId)}
                                             />
                                         </Tooltip>
                                     </HStack>
