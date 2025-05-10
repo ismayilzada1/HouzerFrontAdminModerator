@@ -1,7 +1,6 @@
 import { RiDashboardLine } from "react-icons/ri";
-import { FaBuilding , FaUserAlt, FaUsersCog } from "react-icons/fa";
+import { FaBuilding , FaUserAlt, FaUsersCog,FaExclamationTriangle } from "react-icons/fa";
 import { BsFillHouseDoorFill, BsFillPersonLinesFill } from "react-icons/bs";
-
 export const getRoutesByRole = (role: string | null) => {
     if (role === "admin") {
         return [
@@ -24,6 +23,7 @@ export const getIntegrationsByRole = (role: string | null) => {
             { name: "Remove Moderator", href: "/remove-moderator", scheme: "telegram", icon: FaUsersCog },
             { name: "Users", href: "/users", scheme: "telegram", icon: FaUserAlt },
             { name: "Agencies", href: "/agencies", scheme: "telegram", icon: FaBuilding  },
+            { name: "Reported Announcements", href: "/reported-announcements", scheme: "telegram", icon: FaExclamationTriangle  },
 
         ];
     }
@@ -31,6 +31,8 @@ export const getIntegrationsByRole = (role: string | null) => {
         return [
             { name: "Announcements", href: "/announcements", scheme: "telegram", icon: BsFillHouseDoorFill },
             { name: "Agencies", href: "/agencies", scheme: "telegram", icon: FaBuilding  },
+            { name: "Reported Announcements", href: "/reported-announcements", scheme: "telegram", icon: FaExclamationTriangle  },
+
 
         ];
     }

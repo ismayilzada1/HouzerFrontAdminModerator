@@ -165,3 +165,66 @@ export const rejectAnnouncement = async (announcementId, description) => {
         return { success: false, message: "Something went wrong. Please try again." };
     }
 };
+
+export const getReportedAnnouncements = async () => {
+    try {
+        const token = useAuthStore.getState().tokenAdmin;
+
+
+        if (!token) {
+            return { success: false, message: "Authentication token is missing." };
+        }
+
+
+        const response = await fetch(`${API_BASE_URL}/properties/complainon`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        const result = await response.json();
+        console.log("Get reported Announcement Response:", result);
+
+        if (!response.ok) {
+            return { success: false, message: result.message || "Failed to get reported announcement" };
+        }
+
+        return { success: true, reportedAnnouncements: result };
+    } catch (error) {
+        console.error("Error accepting announcement:", error);
+        return { success: false, message: "Something went wrong. Please try again." };
+    }
+};
+
+export const ignoreReportedAnnouncement = async (announcementId) => {
+    try {
+        const token = useAuthStore.getState().tokenAdmin;
+
+        if (!token) {
+            return { success: false, message: "Authentication token is missing." };
+        }
+
+        const response = await fetch(`${API_BASE_URL}/properties/ignorecomplainon`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({announcementId})
+        });
+
+        const result = await response.json();
+        console.log("Ignore Announcement Response:", result);
+
+        if (!response.ok) {
+            return { success: false, message: result.message || "Failed to ignore announcement" };
+        }
+
+        return { success: true, announcement: result };
+    } catch (error) {
+        console.error("Error ignoring announcement:", error);
+        return { success: false, message: "Something went wrong. Please try again." };
+    }
+};
