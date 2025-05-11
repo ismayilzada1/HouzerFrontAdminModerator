@@ -1,5 +1,5 @@
 import { IconButton, IconButtonProps } from "@chakra-ui/button";
-import Icon from "@chakra-ui/icon";
+import {Icon} from "@chakra-ui/icon";
 import { Stack, Text } from "@chakra-ui/layout";
 import { useColorModeValue as mode } from "@chakra-ui/system";
 import React from "react";

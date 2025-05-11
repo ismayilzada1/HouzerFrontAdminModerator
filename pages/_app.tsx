@@ -1,15 +1,16 @@
 import "leaflet/dist/leaflet.css";
 import { AppProps } from "next/app";
 import { DefaultSeo } from "next-seo";
-import { LayoutTree } from "@moxy/next-layout";
-import dynamic from 'next/dynamic'
+import dynamic from "next/dynamic";
 import Theme from "theme";
 
-const SiteLayout = dynamic(() => import('../components/layout'), {
+const SiteLayout = dynamic(() => import("../components/layout"), {
   ssr: false,
- })
+});
 
 function MyApp({ Component, pageProps }: AppProps) {
+  const Layout = (Component as any).Layout || SiteLayout;
+
   return (
     <Theme>
       <DefaultSeo
@@ -50,11 +51,9 @@ function MyApp({ Component, pageProps }: AppProps) {
           cardType: "summary_large_image",
         }}
       />
-      <LayoutTree
-        Component={Component}
-        pageProps={pageProps}
-        defaultLayout={<SiteLayout />}
-      />
+      <Layout>
+        <Component {...pageProps} />
+      </Layout>
     </Theme>
   );
 }

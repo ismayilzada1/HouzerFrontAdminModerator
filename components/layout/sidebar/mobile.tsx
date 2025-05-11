@@ -6,7 +6,7 @@ import IntegrationItem from "./integration-item";
 import { FiPlus, FiPower, FiSettings } from "react-icons/fi";
 import { useRouter } from "next/router";
 import { NavContext } from "..";
-import { integrations, routes } from ".";
+import { integrations, routes } from "../../../lib/searchStore";
 import Search from "../navbar/search";
 import {
   Drawer,

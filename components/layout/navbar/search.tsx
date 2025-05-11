@@ -1,14 +1,14 @@
-import Icon from "@chakra-ui/icon";
+import { Icon } from "@chakra-ui/react";
 import {
     Input,
     InputGroup,
     InputGroupProps,
     InputLeftElement,
-} from "@chakra-ui/input";
-import { Flex } from "@chakra-ui/layout";
+} from "@chakra-ui/react";
+import { Flex } from "@chakra-ui/react";
 import React from "react";
 import { FiSearch } from "react-icons/fi";
-import useSearchStore from "/lib/searchStore"; // path based on your structure
+import useSearchStore from "../../../lib/searchStore"; // adjust the path if needed
 
 const Search = (props: InputGroupProps) => {
     const { searchTerm, setSearchTerm } = useSearchStore();
