@@ -132,3 +132,34 @@ export const getDashboardStatistics = async () => {
         return { success: false, message: "Something went wrong. Please try again." };
     }
 };
+
+export const getDashboardStatisticsModerator = async () => {
+    try {
+        const token = useAuthStore.getState().tokenAdmin;
+
+
+        if (!token) {
+            return { success: false, message: "Authentication token is missing." };
+        }
+
+        const response = await fetch(`${API_BASE_URL}/moderators/getDashboard`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        const result = await response.json();
+        console.log("Get All Moderator Dashboard statitistics Response:", result);
+
+        if (!response.ok) {
+            return { success: false, message: result.message || "Failed to Get All Moderator Dashboard statitistics" };
+        }
+
+        return { success: true, stats: result };
+    } catch (error) {
+        console.error("Error Get All Moderator Dashboard statitistics:", error);
+        return { success: false, message: "Something went wrong. Please try again." };
+    }
+};
