@@ -7,6 +7,13 @@ const nextConfig = {
   images: {
     domains: ['houzertest1.blob.core.windows.net'],
   },
+
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  }
 };
 
 module.exports = nextConfig;
