@@ -13,7 +13,8 @@ import {
 } from "@chakra-ui/react";
 import { deleteUser, getAllUsers } from "/services/userService";
 import useSearchStore from "/lib/searchStore";
-import PageHeader from "../components/page-header"; // import your zustand search store
+import PageHeader from "../components/page-header";
+import {withAuth} from "../lib/withAuth"; // import your zustand search store
 
 interface User {
     userId: string;
@@ -144,4 +145,5 @@ const Users: React.FC = () => {
     );
 };
 
-export default Users;
+
+export default withAuth(Users, ['admin']);

@@ -17,6 +17,7 @@ import React, { useEffect, useState } from "react";
 import { getAllModerators, deleteModerator } from "../services/adminService";
 import { FaTrashAlt } from "react-icons/fa";
 import useSearchStore from "../lib/searchStore";
+import {withAuth} from "../lib/withAuth";
 
 interface Moderator {
     id: string;
@@ -26,7 +27,7 @@ interface Moderator {
     profileImage: string;
 }
 
-export default function RemoveModerator() {
+function RemoveModerator() {
     const [moderators, setModerators] = useState<Moderator[]>([]);
     const toast = useToast();
     const searchTerm = useSearchStore((state) => state.searchTerm);
@@ -182,3 +183,5 @@ export default function RemoveModerator() {
         </>
     );
 }
+
+export default withAuth(RemoveModerator, ['admin']);

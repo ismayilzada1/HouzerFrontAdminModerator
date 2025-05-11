@@ -17,8 +17,9 @@ import {
     Line,
     CartesianGrid,
 } from "recharts";
+import {withAuth} from "../lib/withAuth";
 
-export default function DashboardModerator() {
+function DashboardModerator() {
     const [stats, setStats] = useState(null);
     const bg = useColorModeValue("white", "gray.700");
     const cardBorder = useColorModeValue("gray.200", "gray.600");
@@ -138,3 +139,5 @@ export default function DashboardModerator() {
         </Box>
     );
 }
+
+export default withAuth(DashboardModerator, ['moderator']);

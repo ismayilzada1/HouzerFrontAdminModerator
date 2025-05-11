@@ -8,6 +8,7 @@ import {AiOutlineInfoCircle} from 'react-icons/ai';
 import {useRouter} from 'next/router';
 import PageHeader from "../components/page-header";
 import useSearchStore from "../lib/searchStore";
+import {withAuth} from "../lib/withAuth";
 
 const Announcements = ({
                            pendingAnnouncements,
@@ -121,7 +122,7 @@ const Announcements = ({
     );
 };
 
-export default Announcements;
+export default withAuth(Announcements, ['admin','moderator']);
 
 export const getServerSideProps: GetServerSideProps = async () => {
     const {success, pendingAnnouncements} = await getPendingAnnouncements();

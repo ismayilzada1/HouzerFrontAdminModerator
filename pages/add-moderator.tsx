@@ -12,8 +12,9 @@ import {
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
 import { createModerator } from "../services/adminService";
+import {withAuth} from "../lib/withAuth";
 
-export default function AddModerator() {
+function AddModerator() {
     const [formData, setFormData] = useState({
         email: "",
         phoneNumber: "",
@@ -121,3 +122,5 @@ export default function AddModerator() {
         </>
     );
 }
+
+export default withAuth(AddModerator, ['admin']);

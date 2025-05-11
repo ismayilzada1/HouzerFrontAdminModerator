@@ -2,6 +2,7 @@ import { Box, SimpleGrid, Text, useColorModeValue, Flex } from "@chakra-ui/react
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
 import { useEffect, useState } from "react";
+import { withAuth } from '/lib/withAuth';
 import { getDashboardStatistics } from "../services/adminService";
 import {
     ResponsiveContainer,
@@ -18,7 +19,7 @@ import {
     CartesianGrid,
 } from "recharts";
 
-export default function DashboardAdmin() {
+function DashboardAdmin() {
     const [stats, setStats] = useState<any>(null);
     const bg = useColorModeValue("white", "gray.700");
     const cardBorder = useColorModeValue("gray.200", "gray.600");
@@ -139,3 +140,5 @@ export default function DashboardAdmin() {
         </Box>
     );
 }
+
+export default withAuth(DashboardAdmin, ['admin']);

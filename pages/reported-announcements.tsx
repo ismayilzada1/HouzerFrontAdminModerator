@@ -6,6 +6,7 @@ import { AiOutlineInfoCircle } from 'react-icons/ai';
 import PageHeader from "../components/page-header";
 import useSearchStore from "../lib/searchStore";
 import { getReportedAnnouncements } from '/services/listingService';
+import {withAuth} from "../lib/withAuth";
 
 const ReportedAnnouncements = () => {
     const [announcements, setAnnouncements] = useState([]);
@@ -116,4 +117,5 @@ const ReportedAnnouncements = () => {
     );
 };
 
-export default ReportedAnnouncements;
+
+export default withAuth(ReportedAnnouncements, ['admin','moderator']);

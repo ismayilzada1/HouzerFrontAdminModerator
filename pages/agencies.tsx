@@ -13,6 +13,7 @@ import AgencyCard from '../components/AgencyCard';
 import ReviewAgencyModal from '../components/ReviewAgencyModal';
 import { getAllAgencies } from '../services/agencyService';
 import useSearchStore from "../lib/searchStore";
+import {withAuth} from "../lib/withAuth";
 
 const Agencies = () => {
     const [agencyList, setAgencyList] = useState([]);
@@ -139,4 +140,5 @@ const Agencies = () => {
     );
 };
 
-export default Agencies;
+
+export default withAuth(Agencies, ['admin','moderator']);
