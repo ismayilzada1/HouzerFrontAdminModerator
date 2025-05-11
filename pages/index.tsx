@@ -1,7 +1,7 @@
 import {Grid, GridItem, SimpleGrid, Stack, Text} from "@chakra-ui/layout";
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
-import Icon from "@chakra-ui/icon";
+import {Icon} from "@chakra-ui/icon";
 import {IoIosArrowDown} from "react-icons/io";
 import {RiDashboardLine} from "react-icons/ri";
 

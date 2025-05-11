@@ -2,7 +2,7 @@ import { Box, SimpleGrid, Text, useColorModeValue, Flex } from "@chakra-ui/react
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
 import { useEffect, useState } from "react";
-import { withAuth } from '/lib/withAuth';
+import { withAuth } from '../lib/withAuth';
 import { getDashboardStatistics } from "../services/adminService";
 import {
     ResponsiveContainer,
