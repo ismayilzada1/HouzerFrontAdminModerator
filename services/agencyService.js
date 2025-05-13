@@ -47,7 +47,7 @@ export const acceptAgency = async (agencyId, description) => {
 
         const bodyData = {
             status: "approved",
-            // description
+            statusDescription: "accepted"
         };
 
         const response = await fetch(`${API_BASE_URL}/changeCompanyStatus/${agencyId}`, {

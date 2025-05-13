@@ -22,7 +22,7 @@ import {
 } from "@chakra-ui/react";
 import { TbCheck, TbX } from "react-icons/tb";
 import dynamic from "next/dynamic";
-import { acceptAgency, rejectAgency } from "/services/agencyService";
+import { acceptAgency, rejectAgency } from "../../services/agencyService";
 
 const MapDisplayer = dynamic(
     () => import("../../components/MapDisplayer"),
