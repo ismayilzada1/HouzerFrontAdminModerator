@@ -132,7 +132,7 @@ export default function AdminSignIn() {
                         </>
                     )}
                 </Stack>
-                <Text mt={4} fontSize="sm" textAlign="center">
+                <Text mt={4} color="gray.400" fontSize="sm" textAlign="center">
                     Are you an moderator?{" "}
                     <Link color="blue.500" href="/sign-in-moderator">
                         Sign in as Moderator
