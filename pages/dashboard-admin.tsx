@@ -8,6 +8,7 @@ import {
   StatLabel,
   StatNumber,
   Heading,
+  Icon
 } from "@chakra-ui/react";
 import { NextSeo } from "next-seo";
 import PageHeader from "../components/page-header";
@@ -27,6 +28,15 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
+import {
+  FaCheckCircle,
+  FaTimesCircle,
+  FaHourglassHalf,
+  FaBuilding,
+  FaClipboardList,
+  FaFlag,
+  FaPencilAlt,
+} from "react-icons/fa";
 
 
 const STATUS_COLORS: Record<string, string> = {
@@ -59,6 +69,62 @@ function DashboardAdmin() {
   if (!stats) {
     return <Text p={6}>Loading statistics...</Text>;
   }
+const infoItems = [
+  {
+    label: "Approved Announcements",
+    value: stats.announcementInfo.approved,
+    icon: FaCheckCircle,
+    color: "green.500",
+  },
+  {
+    label: "Rejected Announcements",
+    value: stats.announcementInfo.rejected,
+    icon: FaTimesCircle,
+    color: "red.500",
+  },
+  {
+    label: "Pending Announcements",
+    value: stats.announcementInfo.pending,
+    icon: FaHourglassHalf,
+    color: "orange.400",
+  },
+  {
+    label: "Approved Companies",
+    value: stats.comanyInfo.approved,
+    icon: FaCheckCircle,
+    color: "green.500",
+  },
+  {
+    label: "Rejected Companies",
+    value: stats.comanyInfo.rejected,
+    icon: FaTimesCircle,
+    color: "red.500",
+  },
+  {
+    label: "Pending Companies",
+    value: stats.comanyInfo.pending,
+    icon: FaHourglassHalf,
+    color: "orange.400",
+  },
+  {
+    label: "Total logs by me",
+    value: stats.adminActivity.totalActions,
+    icon: FaPencilAlt,
+    color: "purple.600",
+  },
+  {
+    label: "Total logs by moderators",
+    value: stats.moderatorActivity.totalActions,
+    icon: FaPencilAlt,
+    color: "blue.600",
+  },
+  {
+    label: "Total Reported announcements",
+    value: stats.announcementInfo.reportedAnnouncement,
+    icon: FaFlag,
+    color: "pink.600",
+  },
+];
 
   const companyData = [
     { name: "Approved", value: stats.comanyInfo.approved },
@@ -72,6 +138,14 @@ function DashboardAdmin() {
     { name: "Rejected", value: stats.announcementInfo.rejected },
   ];
 
+   const logedInadminActivityOnAnnData = [
+    { name: "Approved", value: stats.announcementInfo.approvedByAdmin },
+    { name: "Rejected", value: stats.announcementInfo.rejectedByAdmin },
+  ];
+  const logedInadminActivityOnCompanyData = [
+    { name: "Approved", value: stats.comanyInfo.approvedByAdmin },
+    { name: "Rejected", value: stats.comanyInfo.rejectedByAdmin },
+  ];
 
 const groupedStats = [
   {
@@ -132,7 +206,7 @@ const ACTION_COLORS = {
       <Flex direction={["column", "row"]} gap={6} mb={6}>
         <Box flex={1} bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4}>
           <Text fontSize="lg" fontWeight="semibold" mb={4}>Companies Overviewed by me</Text>
-          {companyData.every(item => item.value === 0) ? (
+          {logedInadminActivityOnCompanyData.every(item => item.value === 0) ? (
             <Flex align="center" justify="center" height="250px">
               <Text color="gray.500">No company data available</Text>
             </Flex>
@@ -140,7 +214,7 @@ const ACTION_COLORS = {
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
                 <Pie
-                  data={companyData}
+                  data={logedInadminActivityOnCompanyData}
                   dataKey="value"
                   nameKey="name"
                   cx="50%"
@@ -149,7 +223,7 @@ const ACTION_COLORS = {
                   outerRadius={80}
                   label
                 >
-                  {companyData.map((entry, index) => (
+                  {logedInadminActivityOnCompanyData.map((entry, index) => (
                     <Cell key={`c-${index}`} fill={STATUS_COLORS[entry.name] || "#ccc"} />
                   ))}
                 </Pie>
@@ -161,7 +235,7 @@ const ACTION_COLORS = {
 
         <Box flex={1} bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4}>
           <Text fontSize="lg" fontWeight="semibold" mb={4}>Announcements Overviewed by me</Text>
-          {announcementData.every(item => item.value === 0) ? (
+          {logedInadminActivityOnAnnData.every(item => item.value === 0) ? (
             <Flex align="center" justify="center" height="250px">
               <Text color="gray.500">No announcement data available</Text>
             </Flex>
@@ -169,7 +243,7 @@ const ACTION_COLORS = {
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
                 <Pie
-                  data={announcementData}
+                  data={logedInadminActivityOnAnnData}
                   dataKey="value"
                   nameKey="name"
                   cx="50%"
@@ -178,7 +252,7 @@ const ACTION_COLORS = {
                   outerRadius={80}
                   label
                 >
-                  {announcementData.map((entry, index) => (
+                  {logedInadminActivityOnAnnData.map((entry, index) => (
                     <Cell key={`a-${index}`} fill={STATUS_COLORS[entry.name] || "#ccc"} />
                   ))}
                 </Pie>
@@ -191,7 +265,7 @@ const ACTION_COLORS = {
 
       {/* Week's Stats */}
       <Box bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4} mb={6}>
-  <Heading size="md" mb={4}>This Week's Actions</Heading>
+  <Heading size="md" mb={4}>This Week's Actions on Announcements</Heading>
   <ResponsiveContainer width="100%" height={300}>
     <BarChart data={groupedStats} margin={{ top: 20, bottom: 20 }}>
       <CartesianGrid strokeDasharray="3 3" />
@@ -208,27 +282,19 @@ const ACTION_COLORS = {
 
       {/* All-Time Info */}
       <Box bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4}>
-        <Heading size="md" mb={4}>All-time Information</Heading>
-        <SimpleGrid columns={[1, 2, 3]} spacing={4}>
-          {[
-            { label: "Approved Announcements", value: stats.announcementInfo.approved },
-            { label: "Rejected Announcements", value: stats.announcementInfo.rejected },
-            { label: "Pending Announcements", value: stats.announcementInfo.pending },
-            { label: "Approved Companies", value: stats.comanyInfo.approved },
-            { label: "Rejected Companies", value: stats.comanyInfo.rejected },
-            { label: "Pending Companies", value: stats.comanyInfo.pending },
-            { label: "Total logs by admins", value: stats.moderatorActivity.totalActions },
-            { label: "Total logs by moderators", value: stats.adminActivity.totalActions},
-            { label: "Total Reported announcemnts", value: stats.announcementInfo.reportedAnnouncement },
-
-          ].map((item, i) => (
-            <Box key={i} bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="xl" p={4} shadow="sm">
-              <Text fontSize="sm" color="gray.500" mb={1}>{item.label}</Text>
-              <Text fontSize="xl" fontWeight="bold">{item.value}</Text>
-            </Box>
-          ))}
-        </SimpleGrid>
+  <Heading size="md" mb={4}>All-time Information</Heading>
+  <SimpleGrid columns={[1, 2, 3]} spacing={4}>
+    {infoItems.map((item, i) => (
+      <Box key={i} bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="xl" p={4} shadow="sm">
+        <Flex align="center" gap={2} mb={2}>
+          <Icon as={item.icon} color={item.color} boxSize={4} />
+          <Text fontSize="sm" color="gray.500">{item.label}</Text>
+        </Flex>
+        <Text fontSize="xl" fontWeight="bold">{item.value}</Text>
       </Box>
+    ))}
+  </SimpleGrid>
+</Box>
     </Box>
   );
 }
