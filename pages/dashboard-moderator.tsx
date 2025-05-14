@@ -79,8 +79,8 @@ function DashboardModerator() {
       name: "Moderator (me)",
       Approved: stats.moderatorActivity.approvedLastWeek,
       Rejected: stats.moderatorActivity.rejectedLastWeek,
-      New_Ann: stats.announcementInfo.newAddedThisWeek,
-      Reported_Ann: stats.announcementInfo.reportedAnnouncement || 0,
+      "New": stats.announcementInfo.newAddedThisWeek,
+      "Reported": stats.announcementInfo.reportedAnnouncement || 0,
     },
   ];
 
@@ -96,7 +96,7 @@ function DashboardModerator() {
       <SimpleGrid columns={[1, 2, 4]} spacing={6} mb={6}>
         {[
           { label: "Total Users", value: stats.totalUsers },
-          { label: "Total Logs by Me", value: stats.moderatorActivity.totalActions },
+          { label: "Total Announcement Logs by Me", value: stats.moderatorActivity.totalActions },
           { label: "Total Announcements", value: stats.announcementInfo.total },
           { label: "Total Companies", value: stats.comanyInfo.total },
         ].map((card, i) => (
@@ -183,7 +183,8 @@ function DashboardModerator() {
     <BarChart
       data={groupedStats}
       margin={{ top: 20, right: 30, left: 0, bottom: 10 }}
-      barCategoryGap="20%"
+      barCategoryGap="28%"
+      barGap={50}
     >
       <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
       <XAxis dataKey="name" tick={{ fill: "#718096", fontSize: 15 }} />
@@ -194,10 +195,10 @@ function DashboardModerator() {
         cursor={{ fill: "rgba(160, 174, 192, 0.1)" }} 
       />
       <Legend verticalAlign="top" height={36} iconType="line" />
-      <Bar dataKey="Approved" fill="#38a169" radius={[4, 4, 0, 0]} />
-      <Bar dataKey="Rejected" fill="#e53e3e" radius={[4, 4, 0, 0]} />
-      <Bar dataKey="New_Ann" fill="#3182ce" radius={[4, 4, 0, 0]} />
-      <Bar dataKey="Reported_Ann" fill="#eb9834" radius={[4, 4, 0, 0]} />
+      <Bar dataKey="Approved" fill="#38a169" radius={[9, 9, 0, 0]} />
+      <Bar dataKey="Rejected" fill="#e53e3e" radius={[9, 9, 0, 0]} />
+      <Bar dataKey="New" fill="#3182ce" radius={[9, 9, 0, 0]} />
+      <Bar dataKey="Reported" fill="#eb9834" radius={[9, 9, 0, 0]} />
     </BarChart>
   </ResponsiveContainer>
 </Box>
