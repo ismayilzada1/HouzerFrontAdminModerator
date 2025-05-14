@@ -186,14 +186,14 @@ function DashboardModerator() {
       barCategoryGap="20%"
     >
       <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-      <XAxis dataKey="name" tick={{ fill: "#718096", fontSize: 12 }} />
+      <XAxis dataKey="name" tick={{ fill: "#718096", fontSize: 15 }} />
       <YAxis tick={{ fill: "#718096", fontSize: 12 }} />
       <Tooltip
         contentStyle={{ backgroundColor: bg, borderColor: cardBorder }}
         itemStyle={{ fontSize: 13 }}
-        cursor={{ fill: "rgba(160, 174, 192, 0.1)" }} // light blue hover
+        cursor={{ fill: "rgba(160, 174, 192, 0.1)" }} 
       />
-      <Legend verticalAlign="top" height={36} iconType="circle" />
+      <Legend verticalAlign="top" height={36} iconType="line" />
       <Bar dataKey="Approved" fill="#38a169" radius={[4, 4, 0, 0]} />
       <Bar dataKey="Rejected" fill="#e53e3e" radius={[4, 4, 0, 0]} />
       <Bar dataKey="New_Ann" fill="#3182ce" radius={[4, 4, 0, 0]} />

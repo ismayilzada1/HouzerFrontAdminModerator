@@ -162,7 +162,7 @@ const groupedStats = [
     name: "New Announcements",
     Approved:  stats.adminActivity.approvedLastWeek+stats.moderatorActivity.approvedLastWeek,
     Rejected:  stats.adminActivity.rejectedLastWeek+ stats.moderatorActivity.rejectedLastWeek,
-    New: stats.announcementInfo.newAddedThisWeek,
+    "New added": stats.announcementInfo.newAddedThisWeek,
   },
 ];
 const ACTION_COLORS = {
@@ -264,21 +264,32 @@ const ACTION_COLORS = {
       </Flex>
 
       {/* Week's Stats */}
-      <Box bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4} mb={6}>
-  <Heading size="md" mb={4}>This Week's Actions on Announcements</Heading>
-  <ResponsiveContainer width="100%" height={300}>
-    <BarChart data={groupedStats} margin={{ top: 20, bottom: 20 }}>
-      <CartesianGrid strokeDasharray="3 3" />
-      <XAxis dataKey="name" />
-      <YAxis />
-      <Tooltip />
-      <Legend />
-      <Bar dataKey="Approved" fill={ACTION_COLORS.Approved} radius={[4, 4, 0, 0]} />
-      <Bar dataKey="Rejected" fill={ACTION_COLORS.Rejected} radius={[4, 4, 0, 0]} />
-      <Bar dataKey="New" fill={ACTION_COLORS.New} radius={[4, 4, 0, 0]} />
+<Box bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={6} mb={6} shadow="md">
+  <Heading size="md" mb={4}>Weekly Announcement Statistics</Heading>
+  <ResponsiveContainer width="100%" height={280}>
+    <BarChart
+      data={groupedStats}
+      margin={{ top: 20, right: 30, left: 0, bottom: 10 }}
+      barCategoryGap="22%"
+
+    >
+      <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
+      <XAxis dataKey="name" tick={{ fill: "#718096", fontSize: 15 }} />
+      <YAxis tick={{ fill: "#718096", fontSize: 12 }} />
+      <Tooltip
+        contentStyle={{ backgroundColor: bg, borderColor: cardBorder }}
+        itemStyle={{ fontSize: 13 }}
+        cursor={{ fill: "rgba(160, 174, 192, 0.1)" }}
+      />
+      <Legend verticalAlign="top" height={36} iconType="line"  />
+
+      <Bar  dataKey="Approved" fill="#38a169" radius={[9, 9, 0, 0]} />
+      <Bar dataKey="Rejected" fill="#e53e3e" radius={[9, 9, 0, 0]} />
+      <Bar dataKey="New added" fill="#3182ce" radius={[9, 9, 0, 0]} />
     </BarChart>
   </ResponsiveContainer>
 </Box>
+
 
       {/* All-Time Info */}
       <Box bg={bg} border="1px solid" borderColor={cardBorder} borderRadius="2xl" p={4}>
@@ -294,7 +305,7 @@ const ACTION_COLORS = {
       </Box>
     ))}
   </SimpleGrid>
-</Box>
+      </Box>
     </Box>
   );
 }
