@@ -70,7 +70,7 @@ export default function AdminSignIn() {
             >
                 <Stack spacing={5}>
                     <Heading size="lg" color="blue.300" textAlign="center">
-                        Admin Sign In
+                        Ali sihdir burdan cindir
                     </Heading>
                     <Text color="gray.400" textAlign="center">
                         Secure access to the admin panel
