@@ -28,7 +28,7 @@ const Navbar = () => {
       >
         <Stack direction="row" w="full" alignItems="center" spacing={[0, , 8]}>
           <Info display={["none", , "flex"]} />
-          <NavButton />
+
 
           <Spacer display={{ md: "none" }} />
           <Text

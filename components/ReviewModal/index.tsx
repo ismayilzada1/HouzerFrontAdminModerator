@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Modal,
     ModalOverlay,
@@ -19,19 +19,23 @@ import {
     Tag,
     TagLabel,
     useDisclosure,
+    useColorModeValue,
 } from "@chakra-ui/react";
 import { TbCheck, TbX } from "react-icons/tb";
 import dynamic from "next/dynamic";
-const MapDisplayer = dynamic(
-    () => import("../../components/MapDisplayer"),
-    { ssr: false }
-);
-import {acceptAnnouncement,rejectAnnouncement} from "/services/listingService"
+const MapDisplayer = dynamic(() => import("../../components/MapDisplayer"), {
+    ssr: false,
+});
+import {
+    acceptAnnouncement,
+    rejectAnnouncement,
+} from "/services/listingService";
 
 interface ReviewModalProps {
     isOpen: boolean;
     onClose: () => void;
     announcement: {
+        announcementId?: string;
         description?: string;
         city?: string;
         town?: string;
@@ -45,7 +49,7 @@ interface ReviewModalProps {
         isDeed?: boolean;
         announcementType?: string;
         paymentOptions?: string; // JSON string
-        images?: string;         // JSON string
+        images?: string; // JSON string
         mainImage?: string;
     };
     onSubmit: (action: "accept" | "reject", reason?: string) => void;
@@ -66,9 +70,16 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
         onClose: closeImageModal,
     } = useDisclosure();
 
-    const handleAccept = async () => {
-        console.log("announcement Id: ");
+    const bg = useColorModeValue("white", "gray.800");
+    const textColor = useColorModeValue("gray.800", "gray.100");
+    const subTextColor = useColorModeValue("gray.600", "gray.400");
+    const dividerColor = useColorModeValue("gray.300", "gray.600");
+
+    useEffect(() => {
         console.log(announcement);
+    }, [announcement]);
+
+    const handleAccept = async () => {
         if (announcement?.announcementId) {
             const response = await acceptAnnouncement(
                 announcement.announcementId,
@@ -104,7 +115,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
         }
     };
 
-
     const handleClose = () => {
         onClose();
     };
@@ -114,7 +124,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
         openImageModal();
     };
 
-    // unified close + cleanup
     const handleImageClose = () => {
         closeImageModal();
         setSelectedImage(null);
@@ -137,7 +146,7 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                 unmountOnClose={true}
             >
                 <ModalOverlay />
-                <ModalContent borderRadius="xl" maxW="900px" p="2rem">
+                <ModalContent bg={bg} color={textColor} borderRadius="xl" maxW="900px" p="2rem">
                     <ModalHeader textAlign="center" fontSize="2xl" fontWeight="bold">
                         Review Announcement
                     </ModalHeader>
@@ -148,37 +157,35 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                 {announcement?.description || "No description available."}
                             </Text>
 
-                            <Divider />
+                            <Divider borderColor={dividerColor} />
 
-                            {/* Details */}
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Location:</strong> {announcement?.city}, {announcement?.town},{" "}
                                 {announcement?.street}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Price:</strong> {announcement?.price} {announcement?.currency}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Area:</strong> {announcement?.area} m²
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Rooms:</strong> {announcement?.rooms}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Floor:</strong> {announcement?.floor}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Refurbished:</strong>{" "}
                                 {announcement?.isRefurbished ? "Yes" : "No"}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Deed Available:</strong> {announcement?.isDeed ? "Yes" : "No"}
                             </Text>
-                            <Text fontSize="md" fontWeight="medium" color="gray.600">
+                            <Text fontSize="md" fontWeight="medium" color={subTextColor}>
                                 <strong>Type:</strong> {announcement?.announcementType}
                             </Text>
 
-                            {/* Payment Options */}
                             <Box>
                                 <Text fontSize="lg" fontWeight="bold" mb={3}>
                                     Payment Options:
@@ -210,7 +217,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                 </Flex>
                             </Box>
 
-                            {/* Thumbnails */}
                             <Box>
                                 <Text fontSize="lg" fontWeight="bold" mb={3}>
                                     Images:
@@ -252,9 +258,10 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                 />
                             </Box>
 
-                            <Box mt={4} textAlign="center">
-                                    {/*<MapDisplayer latitude={40.45594165} longitude={48.45594165} />*/}
-                            </Box>
+                            {/* Optional: Map placeholder */}
+                            {/* <Box mt={4} textAlign="center">
+                                <MapDisplayer latitude={40.45594165} longitude={48.45594165} />
+                            </Box> */}
 
                             {mode === "rejecting" && (
                                 <Textarea
@@ -263,7 +270,9 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                     onChange={(e) => setReason(e.target.value)}
                                     size="sm"
                                     mt={4}
-                                    borderColor="gray.300"
+                                    borderColor={dividerColor}
+                                    bg={useColorModeValue("white", "gray.700")}
+                                    color={textColor}
                                 />
                             )}
                         </Stack>
@@ -328,18 +337,13 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                     closeOnEsc
                 >
                     <ModalOverlay onClick={handleImageClose} />
-
                     <ModalContent
                         background="transparent"
                         boxShadow="none"
                         maxW="90vw"
                         maxH="90vh"
                     >
-                        <ModalCloseButton
-                            color="white"
-                            zIndex={1}
-                            onClick={handleImageClose}
-                        />
+                        <ModalCloseButton color="white" zIndex={1} onClick={handleImageClose} />
                         <ModalBody
                             p={0}
                             display="flex"

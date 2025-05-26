@@ -4,9 +4,26 @@ import PageHeader from "../components/page-header";
 import {Icon} from "@chakra-ui/icon";
 import {IoIosArrowDown} from "react-icons/io";
 import {RiDashboardLine} from "react-icons/ri";
+import useAuthStore from "../lib/store";
+import {useEffect} from "react";
+import { useRouter } from "next/router";
 
 export default function Dashboard() {
-  return (
+
+    const router = useRouter();
+    const { tokenAdmin, role, logout } = useAuthStore();
+
+    useEffect(() => {
+        if (role === "admin") {
+            router.replace("/dashboard-admin");
+        } else if (role === "moderator") {
+            router.replace("/dashboard-moderator");
+        }
+    }, [role, router]);
+
+    if (role === "admin" || role === "moderator") return null;
+
+    return (
     <>
       <NextSeo title="Dashboard" description="App Dashboard" />
         <PageHeader>
