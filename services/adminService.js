@@ -77,9 +77,6 @@ export const deleteModerator = async (moderatorId) => {
             return { success: false, message: "Authentication token is missing." };
         }
 
-        console.log(token);
-        console.log(moderatorId);
-
         const response = await fetch(`${API_BASE_URL}/moderators/${moderatorId}`, {
             method: "DELETE",
             headers: {
@@ -88,10 +85,17 @@ export const deleteModerator = async (moderatorId) => {
             },
         });
 
-        const result = await response.json();
+        let result = {};
+
+        if (
+            response.headers.get("content-length") !== "0" &&
+            response.headers.get("content-type")?.includes("application/json")
+        ) {
+            result = await response.json();
+        }
 
         if (!response.ok) {
-            return { success: false, message: result.message || "Failed to remove moderator" };
+            return { success: false, message: result?.message || "Failed to remove moderator" };
         }
 
         return { success: true };
@@ -100,6 +104,7 @@ export const deleteModerator = async (moderatorId) => {
         return { success: false, message: "Something went wrong. Please try again." };
     }
 };
+
 
 
 export const getDashboardStatistics = async () => {

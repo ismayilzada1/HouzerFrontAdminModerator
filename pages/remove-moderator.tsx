@@ -62,10 +62,10 @@ function RemoveModerator() {
     }, [toast]);
 
     const handleRemove = async (moderatorId: string) => {
-
         try {
             const result = await deleteModerator(moderatorId);
 
+            console.log(result);
             if (result.success) {
                 toast({
                     title: "Moderator removed.",
@@ -74,7 +74,7 @@ function RemoveModerator() {
                     isClosable: true,
                 });
 
-                setModerators((prev) => prev.filter((mod) => mod?.moderatorId !== moderatorId));
+                setModerators((prev) => prev.filter((mod) => mod.moderatorId !== moderatorId));
             } else {
                 toast({
                     title: "Error removing moderator.",
