@@ -1,6 +1,6 @@
 import useAuthStore from "/lib/store";
 
-const API_BASE_URL = "https://houzer-g2h3hcdhhddwe9ha.germanywestcentral-01.azurewebsites.net/api";
+const API_BASE_URL = "https://houzerwa-f7fwevgrbjfehhb9.germanywestcentral-01.azurewebsites.net/api";
 
 export const createListing = async (ListingData ) => {
     try {
